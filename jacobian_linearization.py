@@ -1,5 +1,4 @@
 import sympy as sp
-import numpy as np
 
 # Define all variables as sp symbols
 x, th1, th2, xd, w1, w2, F = sp.symbols('x theta1 theta2 xdot thetadot1 thetadot2 F') #Variables
@@ -22,12 +21,7 @@ B_sym = f.diff(F)
 eq = {x: 0, th1: 0, th2: 0, xd: 0, w1: 0, w2: 0, F: 0}
 A = sp.simplify(A_sym.subs(eq))
 B = sp.simplify(B_sym.subs(eq))
-sp.pprint(A); 
+sp.pprint(A)
 print(sp.latex(A, fold_func_brackets=True, mat_delim="["))
 sp.pprint(B)
 print(sp.latex(B, fold_func_brackets=True, mat_delim="["))
-
-#Numeric versions for simulation and control design
-params = (M, m1, m2, l1, l2, g)
-f_num = sp.lambdify((z, F, params), f, 'numpy')
-A_num = sp.lambdify(params, A, 'numpy')
