@@ -13,3 +13,13 @@ To obtain the controllability matrix with selected values substituted and its ra
 ```
 python controllability_check.py
 ```
+
+To run the parameter search and simulate the LQR controller, run
+```
+python lqr.py
+```
+
+To check the eigenvalues of the closed loop system, run
+```
+python closed_loop_eigenvalues.py
+```
